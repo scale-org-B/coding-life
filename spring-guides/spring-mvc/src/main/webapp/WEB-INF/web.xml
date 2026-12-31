@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+         version="2.5">
+
+    <display-name>SpringMVC</display-name>
+
+    <!-- 配置文件 -->
+    <!--<context-param>-->
+        <!--<param-name>contextConfigLocation</param-name>-->
+        <!--<param-value>classpath:spring/applicationContext.xml</param-value>-->
+    <!--</context-param>-->
+
+    <!-- 自定义上下文初始化类 -->
+    <context-param>
+        <param-name>contextInitializerClasses</param-name>
+        <param-value>cn.tim.springmvc.listener.MyApplicationContextInitializer</param-value>
+    </context-param>
+
+    <!-- springmvc前端控制器, 默认会去WEB-INF下查找springmvc-servlet.xml配置文件 -->
+    <servlet>
+        <servlet-name>springmvc</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <param-value>classpath*:/spring/springmvc-servlet.xml</param-value>
+        </init-param>
+        <!--<init-param>-->
+            <!--<param-name>detectAllHandlerMappings</param-name>-->
+            <!--<param-value>false</param-value>-->
+        <!--</init-param>-->
+        <!---->
+        <!--<init-param>-->
+            <!--<param-name>detectAllHandlerAdapters</param-name>-->
+            <!--<param-value>false</param-value>-->
+        <!--</init-param>-->
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+
+    <servlet-mapping>
+        <servlet-name>springmvc</servlet-name>
+        <url-pattern>*.html</url-pattern>
+    </servlet-mapping>
+
+    <!-- 配置上下文载入器，实际上是实现了ServletContextListener，在上下文初始化的时候会调用这个类， 这个类只负责加载上下文用 -->
+    <!--<listener>-->
+        <!--<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>-->
+    <!--</listener>-->
+
+    <listener>
+        <listener-class>cn.tim.springmvc.listener.MyContextListener</listener-class>
+    </listener>
+</web-app>
